@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World3 : les limites à la croissance</title>
+<meta name="claude:search" content="Jeu de cartes en français : gouverner le monde de 1970, 2000 ou 2025 jusqu'en 2100 et éviter l'effondrement, avec le modèle World3 des Limites à la croissance. Deckbuilding solo avec photos, courbes, tutoriel et mode expert. Écran sombre avec un grand paysage au centre.">
+<meta name="description" content="Gouvernez le monde jusqu'en 2100 pour éviter l'effondrement. Un jeu de cartes calculé par World3, le modèle des Limites à la croissance.">
+<meta property="og:title" content="World3 : les limites à la croissance">
+<meta property="og:description" content="Gouvernez le monde jusqu'en 2100 pour éviter l'effondrement. Un jeu de cartes calculé par un vrai modèle scientifique.">
+<meta property="og:image" content="apercu.jpg">
+<meta name="theme-color" content="#0b1119">
+<link rel="icon" href="icone.png">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1119; color: #eaf0f5; font: 15px "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif; }
+  #jeu { display: block; width: 100vw; height: 100vh; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .fenetre { position: fixed; inset: 0; background: #0b1119cc; display: grid; place-items: center; padding: 20px; z-index: 2; }
+  .boite { background: #17212c; border: 1px solid #2f4050; border-radius: 14px; padding: 20px; max-width: min(1040px, 100%); max-height: 100%; overflow: auto; }
+  .boite header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 14px; }
+  .boite h2 { margin: 0; font-size: 20px; }
+  a { color: #8fc0ff; }
+  button { background: #24323f; color: inherit; border: 1px solid #4c9bf0; border-radius: 9px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: #eaf0f5; }
+  .colonnes { display: flex; gap: 16px; }
+  @media (max-width: 800px) { .colonnes { flex-direction: column-reverse; } }
+  .liste { display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px; min-width: 200px; }
+  .liste input, .liste select { background: #24323f; color: inherit; border: 1px solid #2f4050; border-radius: 8px; padding: 8px 10px; font: inherit; width: 100%; }
+  .liste select { flex: 1; min-height: 240px; }
+  #courbe { flex: 0 1 640px; width: 640px; min-width: 0; max-width: 100%; align-self: flex-start; aspect-ratio: 640 / 460; height: auto; border-radius: 8px; }
+  #texte_credits { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 "Avenir Next", "Segoe UI", sans-serif; color: #93a4b4; }
+  #petit { position: fixed; inset: auto 0 0; z-index: 1; padding: 14px 18px; background: #17212c; border-top: 1px solid #2f4050; display: none; }
+  @media (max-width: 640px) and (orientation: portrait) { #petit { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="jeu" aria-label="World3 : les limites à la croissance, jeu de cartes"></canvas>
+<noscript>Ce jeu a besoin de JavaScript.</noscript>
+<p id="petit">Le jeu est pensé pour un ordinateur ou une tablette. Sur téléphone, tournez l'écran pour mieux voir.</p>
+<div id="explorateur" class="fenetre" hidden>
+  <div class="boite">
+    <header><h2>Toutes les variables de World3</h2><button data-fermer="explorateur">Fermer</button></header>
+    <div class="colonnes">
+      <div class="liste"><input id="filtre" type="search" placeholder="Rechercher une variable" aria-label="Rechercher une variable"><select id="variables" size="16" aria-label="Variables"></select></div>
+      <canvas id="courbe"></canvas>
+    </div>
+  </div>
+</div>
+<div id="credits" class="fenetre" hidden>
+  <div class="boite">
+    <header><h2>Crédits</h2><button data-fermer="credits">Fermer</button></header>
+    <p>Modèle : World3-03, de Donella Meadows, Dennis Meadows et Jørgen Randers (« The Limits to Growth », avec William Behrens, 1972 ; mise à jour de 2004), traduit pour ce jeu.</p>
+    <p>Les règles du jeu (cartes, soutien politique, crises, score) sont ajoutées au modèle. Ce n'est pas une prévision, et le jeu n'est pas affilié aux auteurs du modèle.</p>
+    <p>Les photos restent sous leur licence d'origine : <a href="https://creativecommons.org/licenses/" target="_blank" rel="noopener">textes des licences Creative Commons</a>.</p>
+    <pre id="texte_credits"></pre>
+  </div>
+</div>
+<script src="jeu.js"></script>
+</body>
+</html>
