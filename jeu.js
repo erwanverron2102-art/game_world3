@@ -1076,11 +1076,11 @@ DUREE_CRISE = 8;
 let TITRES;
 TITRES = ["Survie fragile", "Dirigeant clairvoyant", "Architecte d'un monde durable"];
 let SEUILS_TITRES;
-SEUILS_TITRES = $dico([[1970, [500, 800, 930]], [2000, [450, 580, 700]], [2025, [420, 470, 520]]]);
+SEUILS_TITRES = $dico([[1970, [400, 640, 760]], [2000, [350, 470, 620]], [2025, [300, 360, 460]]]);
 let TITRES_EXPERT;
 TITRES_EXPERT = ["Survie inespérée", "Pilote de crise", "Sauveur du siècle"];
 let SEUILS_EXPERT;
-SEUILS_EXPERT = $dico([[1970, [0, 380, 405]], [2000, [0, 323, 332]], [2025, [0, 231, 235]]]);
+SEUILS_EXPERT = $dico([[1970, [0, 292, 320]], [2000, [0, 245, 268]], [2025, [0, 165, 179]]]);
 let SEUIL_EFFONDREMENT;
 SEUIL_EFFONDREMENT = 0.6;
 class Levier extends $Objet {
@@ -1343,14 +1343,14 @@ class Partie extends $Objet {
     let attendu, bien_etre, empreinte, fini, heritage, i, lignes, norme, planete, rang, ressources, seuils, siecle, suivant, titre, titres, total;
     i = $py.next((() => { const $r30 = []; for (const $x31 of $iter($py.enumerate($attr(self, 'annees')))) { let k, t; const $v32 = $deplier($x31, 2); k = $v32[0]; t = $v32[1]; if ((t >= $attr(self, 'debut'))) { $r30.push(k); } } return $r30; })());
     bien_etre = $tranche($get($attr(self, 'historique'), "human_welfare_index"), i, null, null);
-    norme = $fonction((x) => _borner(($moins(x, 0.4) / 0.4)), ['x']);
+    norme = $fonction((x) => _borner(($moins(x, 0.4) / 0.5)), ['x']);
     attendu = $add($mul(2, $moins(FIN, $attr(self, 'debut'))), 1);
     siecle = ($mul(400, $py.sum($py.map(norme, bien_etre))) / attendu);
     fini = $egal($attr(self, 'etat'), "terminee");
     heritage = ($vrai(fini) ? $mul(300, norme($get(bien_etre, (-1)))) : 0);
     empreinte = self.valeur("human_ecological_footprint");
-    planete = ($vrai(fini) ? $mul(150, _borner(($moins(2, empreinte) / 0.9))) : 0);
-    ressources = ($vrai(fini) ? $mul(150, _borner((self.valeur("fraction_of_resources_remaining") / 0.5))) : 0);
+    planete = ($vrai(fini) ? $mul(150, _borner(($moins(2, empreinte) / 1.7))) : 0);
+    ressources = ($vrai(fini) ? $mul(150, _borner((self.valeur("fraction_of_resources_remaining") / 0.7))) : 0);
     lignes = [["Bien-être durant la partie", siecle, 400], ["Bien-être légué en 2100", heritage, 300], ["Empreinte écologique", planete, 150], ["Ressources laissées", ressources, 150]];
     total = $py.round($py.sum((() => { const $r33 = []; for (const $x34 of $iter(lignes)) { let _, x; const $v35 = $deplier($x34, 3); _ = $v35[0]; x = $v35[1]; _ = $v35[2]; $r33.push(x); } return $r33; })()));
     const $v36 = $deplier(($vrai($attr(self, 'expert')) ? [TITRES_EXPERT, $get(SEUILS_EXPERT, $attr(self, 'debut'))] : [TITRES, $get(SEUILS_TITRES, $attr(self, 'debut'))]), 2);
@@ -2221,7 +2221,7 @@ class PartieCartes extends Partie {
       lignes = [["Ce qui a tué ce monde", texte]];
     } else {
       faible = $get($py.min($get(self.bilan(), "lignes"), new $Cles({'key': $fonction((q) => ($get(q, 1) / $get(q, 2)), ['q'])})), 0);
-      lignes = [["Ce qui vous a coûté le plus de points", $get($dico([["Bien-être durant la partie", "Le bien-être pendant votre mandat : trop d'années difficiles."], ["Bien-être légué en 2100", "Le bien-être légué en 2100 : le monde tient, mais on y vit mal."], ["Empreinte écologique", "L'empreinte écologique : l'humanité vit encore au-dessus de ses moyens."], ["Ressources laissées", "Les ressources : vous en laissez peu aux suivants."]]), faible)]];
+      lignes = [["Votre point faible", $get($dico([["Bien-être durant la partie", "Le bien-être pendant votre mandat : trop d'années difficiles."], ["Bien-être légué en 2100", $add("Le bien-être légué en 2100 : le monde tient, mais ", ((self.valeur("human_welfare_index") < 0.6) ? "on y vit mal." : "on pourrait y vivre mieux."))], ["Empreinte écologique", $add("L'empreinte écologique : ", ((self.valeur("human_ecological_footprint") > 1) ? "l'humanité vit encore au-dessus de ses moyens." : "elle tient sur une planète, mais laisse peu de place à la nature."))], ["Ressources laissées", "Les ressources : vous en laissez peu aux suivants."]]), faible)]];
     }
     bien = $get(h, "human_welfare_index");
     sommet = $add(i, $py.max($py.range($moins($py.len(bien), i)), new $Cles({'key': $fonction((k) => $get(bien, $add(i, k)), ['k'])})));
